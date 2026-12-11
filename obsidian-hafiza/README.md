@@ -18,7 +18,7 @@ ABAP/RAP için ek olarak yazılanlar: `RAP Business Object Template`, `Hata Cozu
 ### 1) Kiti bilgisayarına koy (bir kere)
 
 ```bash
-git clone https://github.com/lepense/udacity-course.git /tmp/udc
+git clone -b claude/trusting-davinci-d06ep4 https://github.com/lepense/udacity-course.git /tmp/udc
 cp -r /tmp/udc/obsidian-hafiza ~/obsidian-hafiza
 ```
 
