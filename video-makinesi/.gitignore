@@ -1,0 +1,8 @@
+.venv-tts/
+.venv-stt/
+motor/node_modules/
+motor/public/isler/
+motor/out/
+isler/
+cikti/
+*.log

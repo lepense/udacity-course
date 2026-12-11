@@ -1,0 +1,14 @@
+{
+  "ad": "sisifos",
+  "baslik": "Sisifos",
+  "dil": "tr",
+  "format": "9x16",
+  "renk": "#e8a33d",
+  "tohum": 42,
+  "sahneler": [
+    { "metin": "Tanrılar Sisifos'u ağır bir cezaya çarptırdı." },
+    { "metin": "Dev bir kayayı tepeye kadar itecekti." },
+    { "metin": "Ama kaya her seferinde geri yuvarlandı." },
+    { "metin": "Camus'ye göre yine de onu mutlu hayal etmeliyiz." }
+  ]
+}
