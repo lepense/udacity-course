@@ -54,3 +54,6 @@ cd motor && npx remotion studio src/index.ts      # tarayıcıda tüm kompozisyo
 ```
 
 Ajanla (Claude Code) bu klasörde çalışırken `cinetic` ve `remotion-*` skill'leri otomatik devreye girer: "bu senaryoya bir açılış sahnesi ekle", "altyazı stilini değiştir" gibi istekler için.
+
+## Gizlilik notu
+WhisperX'in bağımlılığı **pyannote.audio** varsayılan olarak `otel.pyannote.ai` adresine kullanım verisi (telemetri) göndermeye çalışır. `video-yap.sh` bunu `PYANNOTE_METRICS_ENABLED=0` ile kapatır; `kurulum-ses.sh` de kalıcı olarak kapatır. HuggingFace telemetrisi de `HF_HUB_DISABLE_TELEMETRY=1` ile kapalıdır.

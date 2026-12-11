@@ -10,9 +10,15 @@ AD=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-
 IS="isler/$AD"
 mkdir -p "$IS" cikti "motor/public/isler/$AD"
 export HF_HUB_DISABLE_XET=1          # modelleri duz HTTPS ile indir (Xet sunucusuna gerek kalmaz)
+export PYANNOTE_METRICS_ENABLED=0    # pyannote (WhisperX'in icinde) otel.pyannote.ai'ye kullanim verisi gondermesin
+export HF_HUB_DISABLE_TELEMETRY=1
 
 echo "== 1/3 seslendirme"
-.venv-tts/bin/python scripts/seslendir.py "$SENARYO" "$IS"
+if [ -f "$IS/ses.wav" ] && [ "$IS/ses.wav" -nt "$SENARYO" ] && [ -z "${YENIDEN:-}" ]; then
+  echo "   senaryo degismedi, mevcut ses kullaniliyor (yeniden uretmek icin: YENIDEN=1)"
+else
+  .venv-tts/bin/python scripts/seslendir.py "$SENARYO" "$IS"
+fi
 echo "== 2/3 hizalama"
 .venv-stt/bin/python scripts/hizala.py "$IS"
 
